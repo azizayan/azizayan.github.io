@@ -45,11 +45,24 @@ const projects = [
   },
 ];
 
+const posts = [
+  {
+    title: 'Seeing More or Reasoning Better? Understanding How PaliGemma 2 Scales',
+    venue: 'Generative AI · Medium',
+    date: 'Oct 2026',
+    blurb:
+      'When a vision-language model improves, what deserves the credit: more visual detail, more visual tokens, high-resolution training, or a bigger language model? Controlled experiments on PaliGemma 2 that pull these factors apart.',
+    tags: ['vision-language models', 'scaling', 'machine learning'],
+    href: 'https://generativeai.pub/seeing-more-or-reasoning-better-understanding-how-paligemma-2-scales-f8fa1cff82de',
+  },
+];
+
 const contacts = [
   { label: 'github',   value: 'azizayan',                          href: 'https://github.com/azizayan' },
   { label: 'email',    value: 'azizayan52@gmail.com',              href: 'mailto:azizayan52@gmail.com' },
   { label: 'x',        value: '@azizemreayan',                     href: 'https://x.com/azizemreayan' },
   { label: 'linkedin', value: 'aziz-emre-ayan',                    href: 'https://www.linkedin.com/in/aziz-emre-ayan' },
+  { label: 'medium',   value: '@azizayan52',                       href: 'https://medium.com/@azizayan52' },
 ];
 ---
 
@@ -133,6 +146,26 @@ const contacts = [
                     {p.stack.map((s) => <li>{s}</li>)}
                   </ul>
                 )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="section" id="writing">
+        <h2 class="h2"><span class="hash">##</span> writing</h2>
+        <ul class="projects">
+          {posts.map((p) => (
+            <li class="project">
+              <a class="project-link" href={p.href} target="_blank" rel="noopener noreferrer">
+                <div class="project-head">
+                  <span class="project-name">{p.title}</span>
+                  <span class="project-tag">{p.venue} · {p.date}</span>
+                </div>
+                <p class="project-blurb">{p.blurb}</p>
+                <ul class="stack">
+                  {p.tags.map((t) => <li>{t}</li>)}
+                </ul>
               </a>
             </li>
           ))}
